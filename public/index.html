@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Muro de Mensajes</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 16px; }
+    form { display: grid; gap: 10px; padding: 16px; border: 1px solid #ddd; border-radius: 8px; }
+    input, textarea, button { font-size: 16px; padding: 10px; }
+    textarea { min-height: 120px; resize: vertical; }
+    .msg { border: 1px solid #eee; border-radius: 8px; padding: 12px; margin: 12px 0; }
+    .user { font-weight: 700; }
+    .time { color: #666; font-size: 12px; margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Muro de Mensajes</h1>
+
+  <form method="POST" action="/nuevo-mensaje">
+    <input type="text" name="usuario" placeholder="Tu nombre" required />
+    <textarea name="mensaje" placeholder="Escribe tu mensaje..." required></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+
+  <h2>Mensajes</h2>
+  <!-- Los mensajes NO se renderizan aquí si el servidor devuelve HTML propio.
+       Este index es útil si también quieres servirlo estático, pero en este ejercicio
+       lo normal es que GET / devuelva HTML generado desde app.js -->
+</body>
+</html>
